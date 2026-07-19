@@ -1,32 +1,134 @@
-# React + TypeScript + Vite
+# The Protocol - Continuity Layer
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+One living companion can support multiple specialized verticals when context transfer is explicit, selective, and user-governed.
 
-Currently, two official plugins are available:
+## Problem
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Many digital support experiences reset when a user moves between domains. Useful context is either lost entirely or carried forward without enough explanation and control. The Protocol - Continuity Layer demonstrates a middle path: continuity without uncontrolled context sharing.
 
-## React Compiler
+## Demonstration
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+This Foundation v0.1 showcase follows a synthetic user, Maya, age 47. She begins in a Perimenopause Support vertical, records a synthetic check-in, receives a conservative deterministic recommendation, records a later synthetic outcome, and then chooses which contextual signals may continue into Movement & Recovery.
 
-## Expanding the Oxlint configuration
+The destination vertical receives only the approved signals. Excluded context remains excluded.
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
+## Why Cross-Vertical Continuity Matters
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+Continuity lets specialized experiences adapt without forcing the user to restate every preference and recent signal. In this checkpoint, continuity is demonstrated through a companion identity, approved handoff payload, provenance panel, and chronological ledger.
+
+## Why User-Governed Context Matters
+
+The handoff consent step makes each candidate signal individually selectable:
+
+- Movement goal.
+- Recent energy pattern.
+- Relevant sleep trend.
+- Guidance preference.
+
+The demo also shows fields that are always excluded:
+
+- Private journal.
+- Raw conversation transcript.
+- Unrelated profile history.
+
+## Outcome Ledger
+
+The Continuity & Outcome Ledger shows a deterministic chronological chain:
+
+- Check-in recorded.
+- Recommendation issued.
+- Recommendation completed.
+- Outcome reported.
+- Conservative interpretation recorded.
+- Handoff proposed.
+- Handoff approved.
+- Handoff completed.
+- Destination recommendation issued.
+
+Application-level append-only demonstration. Not a production tamper-evident ledger.
+
+## Synthetic-Data Notice
+
+Demonstration with synthetic data. Not medical advice.
+
+No real user data is collected. No data is sent to a remote service. The scenario does not include diagnoses, detailed medical history, treatment instructions, or causal medical claims.
+
+## Architecture
+
+```text
+src/
+  data/
+    syntheticScenario.ts
+    intelligenceAdapter.ts
+  components/
+    CompanionStage.tsx
+    DemoProgress.tsx
+    IntroStep.tsx
+    CheckInStep.tsx
+    RecommendationStep.tsx
+    OutcomeStep.tsx
+    HandoffConsentStep.tsx
+    DestinationStep.tsx
+    LedgerPanel.tsx
+    ProvenancePanel.tsx
+    DemoNotice.tsx
+  App.tsx
+  App.css
+  index.css
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+The app uses React, React DOM, TypeScript, Vite, CSS, and browser-local state. It does not add routing, a backend, authentication, analytics, external fonts, remote assets, OpenAI SDK, or a 3D engine.
+
+## Current Deterministic Mode
+
+Foundation v0.1 uses `deterministic_demo` mode. Recommendations are local, scripted demonstration outputs. GPT-5.6 is not running in this checkpoint.
+
+## Future GPT-5.6 Structured-Output Integration
+
+The provider-neutral intelligence contract supports future structured outputs for acknowledgement, approved context used, excluded context, continuity summary, safe next step, explanation, causal claim status, and abstention reason. The next integration step is to connect that contract to a governed model adapter after product, privacy, and safety review.
+
+## Future La Protocola 3D GLB Integration
+
+The current companion is a temporary CSS-only representation. A future checkpoint can replace it with the La Protocola Blender Asset v0.1 and showcase GLB integration without changing the handoff or ledger contracts.
+
+## Local Setup
+
+```bash
+npm install
+npm run dev
+```
+
+Dependencies are already defined by the baseline project. This checkpoint does not install, remove, or upgrade packages.
+
+## Build Command
+
+```bash
+npm run build
+```
+
+## Build Week Transparency
+
+The broader product concept predates Build Week. This repository and this specific sanitized implementation were created during Build Week from the protected baseline:
+
+- Baseline commit: `07c97a0 Initialize Protocol continuity showcase`
+- Baseline tag: `buildweek-showcase-baseline-2026-07-19`
+- Branch: `buildweek/showcase-v0.1`
+
+This repository does not claim that all of The Protocol was built during the event.
+
+## Scope Intentionally Kept Private
+
+This public showcase excludes proprietary production architecture, private implementation details, production user data, clinical workflows, security infrastructure, authentication, analytics, backend services, and private companion asset work.
+
+## Limitations
+
+- Browser-local state only.
+- Synthetic data only.
+- Application-level ledger semantics only.
+- Deterministic local adapter only.
+- Temporary CSS-only companion representation.
+- No production privacy, audit, tamper-evidence, model, or security claims.
+
+## Medical-Advice Statement
+
+This showcase is not medical advice. It does not diagnose, prescribe treatment, or claim that any recommendation caused a reported outcome.

@@ -1,121 +1,299 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import heroImg from './assets/hero.png'
+import { useMemo, useState } from 'react'
 import './App.css'
+import { CheckInStep } from './components/CheckInStep'
+import { CompanionStage } from './components/CompanionStage'
+import { DemoNotice } from './components/DemoNotice'
+import { DemoProgress, type DemoStep } from './components/DemoProgress'
+import { DestinationStep } from './components/DestinationStep'
+import { HandoffConsentStep } from './components/HandoffConsentStep'
+import { IntroStep } from './components/IntroStep'
+import { LedgerPanel } from './components/LedgerPanel'
+import { OutcomeStep } from './components/OutcomeStep'
+import { ProvenancePanel } from './components/ProvenancePanel'
+import { RecommendationStep } from './components/RecommendationStep'
+import type { AllowedSignalKey, DemoState, HandoffPayload, LedgerEvent } from './data/syntheticScenario'
+import {
+  appendEventIfMissing,
+  createApprovedHandoff,
+  createLedgerEvent,
+  destinationProvenanceMatchesHandoff,
+  profile,
+  resetDemoState,
+  runDevelopmentInvariants,
+} from './data/syntheticScenario'
+
+if (import.meta.env.DEV) {
+  runDevelopmentInvariants()
+}
+
+const steps: DemoStep[] = [
+  { id: 'intro', label: 'Introduction' },
+  { id: 'check-in', label: 'Check-in' },
+  { id: 'recommendation', label: 'Recommendation' },
+  { id: 'outcome', label: 'Outcome' },
+  { id: 'consent', label: 'Consent' },
+  { id: 'destination', label: 'Destination' },
+  { id: 'ledger', label: 'Ledger' },
+]
+
+function appendMilestones(
+  ledger: LedgerEvent[],
+  eventTypes: Parameters<typeof appendEventIfMissing>[1][],
+  handoff: HandoffPayload | null,
+): LedgerEvent[] {
+  return eventTypes.reduce(
+    (nextLedger, eventType) => appendEventIfMissing(nextLedger, eventType, handoff),
+    ledger,
+  )
+}
 
 function App() {
-  const [count, setCount] = useState(0)
+  const [demoState, setDemoState] = useState<DemoState>(() => resetDemoState())
+  const currentStep = steps[demoState.stepIndex]
+
+  const companionVertical =
+    demoState.stepIndex >= 5 ? profile.destinationVertical : profile.startingVertical
+  const companionStateText =
+    demoState.stepIndex >= 5
+      ? 'Identity is continuous; the active environment has adapted to Movement & Recovery.'
+      : 'Identity is continuous while context remains inside Perimenopause Support.'
+
+  const destinationEvent = useMemo(
+    () =>
+      demoState.ledger.find(
+        (event) => event.eventType === 'destination_recommendation_issued',
+      ),
+    [demoState.ledger],
+  )
+
+  const provenanceMatches =
+    demoState.handoff === null
+      ? true
+      : destinationProvenanceMatchesHandoff(demoState.handoff, destinationEvent)
+
+  function goToViewedStep(index: number) {
+    if (index <= demoState.stepIndex) {
+      setDemoState((state) => ({ ...state, stepIndex: index }))
+    }
+  }
+
+  function handleBack() {
+    setDemoState((state) => ({
+      ...state,
+      stepIndex: Math.max(state.stepIndex - 1, 0),
+    }))
+  }
+
+  function handleNext() {
+    setDemoState((state) => {
+      if (state.stepIndex === 0) {
+        return { ...state, stepIndex: 1 }
+      }
+
+      if (state.stepIndex === 1) {
+        return {
+          ...state,
+          stepIndex: 2,
+          ledger: appendMilestones(
+            state.ledger,
+            ['check_in_recorded', 'recommendation_issued'],
+            state.handoff,
+          ),
+        }
+      }
+
+      if (state.stepIndex === 2) {
+        return {
+          ...state,
+          stepIndex: 3,
+          ledger: appendMilestones(
+            state.ledger,
+            ['recommendation_response_recorded'],
+            state.handoff,
+          ),
+        }
+      }
+
+      if (state.stepIndex === 3) {
+        return {
+          ...state,
+          stepIndex: 4,
+          ledger: appendMilestones(
+            state.ledger,
+            [
+              'outcome_reported',
+              'outcome_interpretation_recorded',
+              'context_handoff_proposed',
+            ],
+            state.handoff,
+          ),
+        }
+      }
+
+      if (state.stepIndex === 5) {
+        return { ...state, stepIndex: 6 }
+      }
+
+      return state
+    })
+  }
+
+  function handleReset() {
+    setDemoState(resetDemoState())
+  }
+
+  function handleToggleSignal(signal: AllowedSignalKey) {
+    setDemoState((state) => {
+      if (state.handoff !== null) {
+        return state
+      }
+
+      return {
+        ...state,
+        selectedSignals: {
+          ...state.selectedSignals,
+          [signal]: !state.selectedSignals[signal],
+        },
+      }
+    })
+  }
+
+  function handleApproveHandoff() {
+    setDemoState((state) => {
+      if (state.handoff !== null) {
+        return { ...state, stepIndex: 5 }
+      }
+
+      const handoff = createApprovedHandoff(state.selectedSignals)
+      const withProposed = appendEventIfMissing(
+        state.ledger,
+        'context_handoff_proposed',
+        null,
+      )
+      const withApproved = appendEventIfMissing(
+        withProposed,
+        'context_handoff_approved',
+        handoff,
+      )
+      const withCompleted = appendEventIfMissing(
+        withApproved,
+        'context_handoff_completed',
+        handoff,
+      )
+      const destinationEventDraft = createLedgerEvent(
+        'destination_recommendation_issued',
+        handoff,
+      )
+
+      return {
+        ...state,
+        stepIndex: 5,
+        handoff,
+        ledger: appendEventIfMissing(
+          withCompleted,
+          destinationEventDraft.eventType,
+          handoff,
+        ),
+      }
+    })
+  }
+
+  function renderStep() {
+    if (demoState.stepIndex === 0) {
+      return <IntroStep />
+    }
+
+    if (demoState.stepIndex === 1) {
+      return <CheckInStep />
+    }
+
+    if (demoState.stepIndex === 2) {
+      return <RecommendationStep />
+    }
+
+    if (demoState.stepIndex === 3) {
+      return <OutcomeStep />
+    }
+
+    if (demoState.stepIndex === 4) {
+      return (
+        <HandoffConsentStep
+          handoff={demoState.handoff}
+          onApprove={handleApproveHandoff}
+          onToggleSignal={handleToggleSignal}
+          selectedSignals={demoState.selectedSignals}
+        />
+      )
+    }
+
+    if (demoState.stepIndex === 5 && demoState.handoff) {
+      return <DestinationStep handoff={demoState.handoff} />
+    }
+
+    return (
+      <section className="step-panel" aria-labelledby="review-title">
+        <p className="eyebrow">Continuity review</p>
+        <h1 id="review-title">Continuity & Outcome Ledger review</h1>
+        <p className="lede">
+          The chronological ledger shows the complete recommendation-to-outcome-to-handoff chain.
+          Prior events have no edit or delete controls.
+        </p>
+        <div className="claim-pair">
+          <span>Append-only semantics are demonstrated at the application level.</span>
+          <span>Reset starts a new deterministic replay; it does not edit prior events.</span>
+        </div>
+        <p className={provenanceMatches ? 'status-good' : 'status-risk'} role="status">
+          {provenanceMatches
+            ? 'Destination provenance matches the completed handoff payload.'
+            : 'Destination provenance mismatch detected.'}
+        </p>
+      </section>
+    )
+  }
+
+  const nextDisabled =
+    demoState.stepIndex === steps.length - 1 ||
+    demoState.stepIndex === 4 ||
+    (demoState.stepIndex === 5 && demoState.handoff === null)
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
+    <div className="app-shell">
+      <header className="topbar">
         <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.tsx</code> and save to test <code>HMR</code>
-          </p>
+          <p className="eyebrow">The Protocol - Continuity Layer</p>
+          <span>{currentStep.label}</span>
         </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+        <DemoNotice compact />
+      </header>
 
-      <div className="ticks"></div>
+      <DemoProgress
+        currentIndex={demoState.stepIndex}
+        onSelectStep={goToViewedStep}
+        steps={steps}
+      />
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
+      <main className="workspace" id="main-content">
+        <div className="primary-column">
+          <CompanionStage stateText={companionStateText} vertical={companionVertical} />
+          <div aria-live="polite">{renderStep()}</div>
+          <div className="controls" aria-label="Demo controls">
+            <button disabled={demoState.stepIndex === 0} onClick={handleBack} type="button">
+              Back
+            </button>
+            <button className="secondary-action" onClick={handleReset} type="button">
+              Reset demo
+            </button>
+            <button disabled={nextDisabled} onClick={handleNext} type="button">
+              Next
+            </button>
+          </div>
         </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
+        <aside className="context-column" aria-label="Context panels">
+          <ProvenancePanel handoff={demoState.handoff} />
+          <LedgerPanel ledger={demoState.ledger} />
+        </aside>
+      </main>
+    </div>
   )
 }
 
