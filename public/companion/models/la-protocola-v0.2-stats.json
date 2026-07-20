@@ -1,0 +1,21 @@
+{
+  "asset": "La Protocola",
+  "version": "0.2",
+  "objectCount": 14,
+  "meshCount": 12,
+  "materialCount": 6,
+  "materials": [
+    "LP_MAT_Arc",
+    "LP_MAT_CoreInner",
+    "LP_MAT_CoreShell",
+    "LP_MAT_MembraneCool",
+    "LP_MAT_MembraneWarm",
+    "LP_MAT_Node"
+  ],
+  "triangleCount": 30436,
+  "drawCallEstimate": 12,
+  "glbPath": "/models/la-protocola-v0.2.glb",
+  "blendFile": "blender/la-protocola-master-v0.2.blend",
+  "glbBytes": 668612,
+  "blendBytes": 478638
+}
