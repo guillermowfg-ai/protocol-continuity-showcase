@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import './App.css'
 import { CheckInStep } from './components/CheckInStep'
+import { getCompanionVisualConfig, type CompanionStepId } from './components/companionVisualState'
 import { CompanionStage } from './components/CompanionStage'
 import { DemoNotice } from './components/DemoNotice'
 import { DemoProgress, type DemoStep } from './components/DemoProgress'
@@ -26,7 +27,7 @@ if (import.meta.env.DEV) {
   runDevelopmentInvariants()
 }
 
-const steps: DemoStep[] = [
+const steps: Array<DemoStep & { id: CompanionStepId }> = [
   { id: 'intro', label: 'Introduction' },
   { id: 'check-in', label: 'Check-in' },
   { id: 'recommendation', label: 'Recommendation' },
@@ -50,6 +51,7 @@ function appendMilestones(
 function App() {
   const [demoState, setDemoState] = useState<DemoState>(() => resetDemoState())
   const currentStep = steps[demoState.stepIndex]
+  const companionVisualConfig = getCompanionVisualConfig(currentStep.id)
 
   const companionVertical =
     demoState.stepIndex >= 5 ? profile.destinationVertical : profile.startingVertical
@@ -274,7 +276,13 @@ function App() {
 
       <main className="workspace" id="main-content">
         <div className="primary-column">
-          <CompanionStage stateText={companionStateText} vertical={companionVertical} />
+          <CompanionStage
+            stateDescription={companionVisualConfig.stateDescription}
+            stateLabel={companionVisualConfig.stateLabel}
+            stateText={companionStateText}
+            vertical={companionVertical}
+            visualState={companionVisualConfig.visualState}
+          />
           <div aria-live="polite">{renderStep()}</div>
           <div className="controls" aria-label="Demo controls">
             <button disabled={demoState.stepIndex === 0} onClick={handleBack} type="button">

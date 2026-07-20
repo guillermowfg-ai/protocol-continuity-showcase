@@ -1,37 +1,71 @@
 import type { Vertical } from '../data/syntheticScenario'
+import type { CompanionVisualState } from './companionVisualState'
 
 type CompanionStageProps = {
   vertical: Vertical
   stateText: string
+  stateLabel: string
+  stateDescription: string
+  visualState: CompanionVisualState
 }
 
-export function CompanionStage({ vertical, stateText }: CompanionStageProps) {
+const companionSources: Record<CompanionVisualState, string> = {
+  resting: '/companion/la-protocola-resting-2p5d.png',
+  expressive: '/companion/la-protocola-expressive-2p5d.png',
+}
+
+export function CompanionStage({
+  vertical,
+  stateText,
+  stateLabel,
+  stateDescription,
+  visualState,
+}: CompanionStageProps) {
   const isDestination = vertical === 'Movement & Recovery'
+  const companionClassName = [
+    'companion',
+    isDestination ? 'companion-destination' : '',
+    `companion-state-${visualState}`,
+  ]
+    .filter(Boolean)
+    .join(' ')
 
   return (
     <section
-      className={isDestination ? 'companion companion-destination' : 'companion'}
+      className={companionClassName}
       aria-labelledby="companion-title"
     >
-      <div className="companion-orbit" aria-hidden="true">
-        <div className="companion-core">
-          <span className="companion-ridge companion-ridge-one" />
-          <span className="companion-ridge companion-ridge-two" />
-          <span className="companion-glow" />
+      <div className="companion-stage" aria-label={`La Protocola ${visualState} visual state`}>
+        <div className="companion-aura" aria-hidden="true" />
+        <div className="companion-ring companion-ring-one" aria-hidden="true" />
+        <div className="companion-ring companion-ring-two" aria-hidden="true" />
+        <div className="companion-image-shell">
+          <img
+            alt={`La Protocola in ${visualState} 2.5D source-image state`}
+            className="companion-source-image"
+            decoding="async"
+            data-source-reference={`/companion/la-protocola-${visualState}-source.png`}
+            src={companionSources[visualState]}
+          />
         </div>
       </div>
       <div className="companion-copy">
         <p className="eyebrow">La Protocola</p>
         <h2 id="companion-title">Continuity companion</h2>
         <p>{stateText}</p>
+        <p className="companion-state-copy">{stateDescription}</p>
         <dl>
+          <div>
+            <dt>Visual state</dt>
+            <dd>{stateLabel}</dd>
+          </div>
           <div>
             <dt>Active vertical</dt>
             <dd>{vertical}</dd>
           </div>
           <div>
             <dt>Implementation</dt>
-            <dd>Temporary companion representation. 3D GLB integration follows in the next checkpoint.</dd>
+            <dd>Approved 2.5D source-image layer. 3D GLB integration remains a future checkpoint.</dd>
           </div>
         </dl>
       </div>

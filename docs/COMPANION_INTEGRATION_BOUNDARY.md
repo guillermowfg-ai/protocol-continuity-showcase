@@ -2,18 +2,32 @@
 
 ## Current Checkpoint
 
-Foundation v0.1 uses a temporary CSS-only companion representation. It is dimensional, calm, luminous, non-human, non-robotic, and intentionally abstract.
+Foundation v0.1 now uses the approved La Protocola 2.5D source-state images as the primary companion visual layer:
 
-The UI labels it as:
+- `public/companion/la-protocola-resting-source.png`
+- `public/companion/la-protocola-expressive-source.png`
 
-- Temporary companion representation.
-- 3D GLB integration follows in the next checkpoint.
+The rendered presentation files are alpha-cleaned derivatives generated from those approved source assets:
 
-It is not final art.
+- `public/companion/la-protocola-resting-2p5d.png`
+- `public/companion/la-protocola-expressive-2p5d.png`
 
-## Visual Continuity
+The original approved source assets remain unchanged.
 
-The companion retains the same identity label across verticals while subtly adapting its accent and state text between Perimenopause Support and Movement & Recovery.
+The implementation remains browser-local React and CSS. It does not add a 3D engine, backend service, external API, remote asset, or model integration.
+
+## State Mapping
+
+The companion keeps one coherent identity while shifting between two visual states:
+
+- Resting: intro, check-in, consent, and ledger review.
+- Expressive: recommendation, outcome interpretation, and destination handoff explanation.
+
+The resting state is calm and receptive. The expressive state is more radiant and communicative. The state mapping is intentionally restrained so the companion feels present without distracting from consent, provenance, or ledger review.
+
+## Motion Boundary
+
+The stage uses subtle float and glow motion only. Under `prefers-reduced-motion`, the companion remains visible and static.
 
 ## Future GLB Integration
 
