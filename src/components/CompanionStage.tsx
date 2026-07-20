@@ -1,4 +1,5 @@
 import type { Vertical } from '../data/syntheticScenario'
+import { CompanionModeDisclosure } from './companion/CompanionModeDisclosure'
 import type { CompanionVisualState } from './companionVisualState'
 
 type CompanionStageProps = {
@@ -65,10 +66,15 @@ export function CompanionStage({
           </div>
           <div>
             <dt>Implementation</dt>
-            <dd>Approved 2.5D source-image layer. 3D GLB integration remains a future checkpoint.</dd>
+            <dd>Approved 2.5D manifestation remains default. Optional GLB runtime preview is available below.</dd>
           </div>
         </dl>
       </div>
+      <CompanionModeDisclosure
+        stateLabel={stateLabel}
+        vertical={vertical}
+        visualState={visualState}
+      />
     </section>
   )
 }

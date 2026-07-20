@@ -22,3 +22,27 @@
 - Added a temporary CSS-only companion representation pending future GLB integration.
 
 No dependency installation, dependency removal, dependency upgrade, remote creation, commit, or push occurred during this checkpoint.
+
+## Companion 2.5D Asset Checkpoint
+
+- Added approved La Protocola 2.5D resting and expressive companion image assets.
+- Replaced the temporary CSS-only companion representation with source-image based companion states.
+- Documented the 2.5D companion integration boundary.
+- Kept browser-local state, deterministic data, provenance, consent, and ledger behavior unchanged.
+
+## Companion GLB Asset Checkpoint
+
+- Added candidate La Protocola GLB asset files for future runtime evaluation.
+- Tagged the companion GLB asset checkpoint without adding a runtime 3D engine.
+- Preserved the approved 2.5D manifestation as the active showcase companion.
+
+## Hybrid Presence v0.1
+
+- Installed exactly the approved Three.js runtime dependencies: `three` `0.185.1`, `@types/three` `0.185.1`, `@react-three/fiber` `9.6.1`, and `@react-three/drei` `10.7.7`.
+- Added a lazy optional GLB runtime preview using React Three Fiber `Canvas` and Drei `useGLTF`.
+- Kept the 2.5D companion layer as the default visible manifestation.
+- Added an explicit disclosure control so the GLB path loads only after user activation.
+- Added error-boundary and Suspense fallbacks so GLB failures do not break the continuity showcase.
+- Added reduced-motion handling for the optional real-time model preview.
+- Preserved existing continuity, consent, provenance, recommendation, outcome, and ledger logic.
+- Documented the hybrid 2.5D plus optional GLB boundary in `docs/LA_PROTOCOLA_HYBRID_SHOWCASE.md`.

@@ -22,9 +22,10 @@ This repository implements a sanitized Foundation v0.1 showcase:
 - Selective user-governed context handoff.
 - A synthetic Outcome Ledger.
 - Explainable context provenance.
-- A temporary CSS-only companion representation.
+- An approved La Protocola 2.5D companion manifestation.
+- An optional lazy La Protocola GLB runtime preview.
 - Provider-neutral contracts for future GPT-5.6 structured-output integration.
-- A documented boundary for future La Protocola 3D GLB integration.
+- A documented boundary for hybrid La Protocola 2.5D and optional 3D GLB integration.
 
 ## Included Scope
 
@@ -56,7 +57,7 @@ The app must clearly distinguish:
 
 ## Future Reintegration Path
 
-Future checkpoints may replace the deterministic local adapter with a production-governed structured-output adapter and may replace the CSS-only companion with a GLB-based La Protocola asset. Those integrations are future work and are not active in Foundation v0.1.
+Future checkpoints may replace the deterministic local adapter with a production-governed structured-output adapter and may further refine the GLB-based La Protocola technical preview into a production-ready runtime. Those integrations remain outside the current product-logic scope.
 
 ## Medical-Safety Notice
 

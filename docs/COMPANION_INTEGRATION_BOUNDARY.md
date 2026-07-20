@@ -14,7 +14,7 @@ The rendered presentation files are alpha-cleaned derivatives generated from tho
 
 The original approved source assets remain unchanged.
 
-The implementation remains browser-local React and CSS. It does not add a 3D engine, backend service, external API, remote asset, or model integration.
+The implementation remains browser-local React. The approved 2.5D layer is the default manifestation. Hybrid Presence v0.1 adds an optional lazy GLB runtime preview that mounts only after user activation.
 
 ## State Mapping
 
@@ -29,17 +29,15 @@ The resting state is calm and receptive. The expressive state is more radiant an
 
 The stage uses subtle float and glow motion only. Under `prefers-reduced-motion`, the companion remains visible and static.
 
-## Future GLB Integration
+## Optional GLB Runtime Preview
 
-A future checkpoint may introduce the La Protocola Blender Asset v0.1 and showcase GLB integration. That work should handle:
+Hybrid Presence v0.1 introduces a technical preview for the bundled La Protocola Blender candidate asset:
 
-- 3D asset loading.
-- Material and lighting behavior.
-- Accessibility-preserving textual state.
-- Reduced-motion behavior.
-- Performance review.
-- Clear separation between visual continuity and clinical claims.
+- `public/companion/models/la-protocola-v0.2.glb`
+- `public/companion/models/la-protocola-v0.2-stats.json`
+
+The preview uses React Three Fiber `Canvas` and Drei `useGLTF`. It remains behind an explicit disclosure, unmounts when closed, and falls back to the default 2.5D companion if the runtime path fails.
 
 ## Exclusions
 
-This checkpoint does not inspect, copy, or depend on private companion lab assets. It does not add a 3D engine or remote assets.
+This checkpoint does not inspect, copy, or depend on private companion lab assets. It does not add remote assets, a backend service, external API calls, HDRI, postprocessing, physics, floor, pedestal, or user manipulation controls.

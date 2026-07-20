@@ -62,6 +62,10 @@ src/
     intelligenceAdapter.ts
   components/
     CompanionStage.tsx
+    companion/
+      CompanionModeDisclosure.tsx
+      LaProtocola3DCanvas.tsx
+      LaProtocola3DModel.tsx
     DemoProgress.tsx
     IntroStep.tsx
     CheckInStep.tsx
@@ -77,7 +81,7 @@ src/
   index.css
 ```
 
-The app uses React, React DOM, TypeScript, Vite, CSS, and browser-local state. It does not add routing, a backend, authentication, analytics, external fonts, remote assets, OpenAI SDK, or a 3D engine.
+The app uses React, React DOM, TypeScript, Vite, CSS, browser-local state, Three.js, React Three Fiber, and Drei for the optional GLB technical preview. It does not add routing, a backend, authentication, analytics, external fonts, remote assets, or OpenAI SDK calls.
 
 ## Current Deterministic Mode
 
@@ -87,9 +91,9 @@ Foundation v0.1 uses `deterministic_demo` mode. Recommendations are local, scrip
 
 The provider-neutral intelligence contract supports future structured outputs for acknowledgement, approved context used, excluded context, continuity summary, safe next step, explanation, causal claim status, and abstention reason. The next integration step is to connect that contract to a governed model adapter after product, privacy, and safety review.
 
-## Future La Protocola 3D GLB Integration
+## La Protocola Hybrid Presence
 
-The current companion is a temporary CSS-only representation. A future checkpoint can replace it with the La Protocola Blender Asset v0.1 and showcase GLB integration without changing the handoff or ledger contracts.
+The current companion uses approved La Protocola 2.5D source-image states as the default premium manifestation. An optional disclosure opens a lazy real-time GLB runtime preview for the bundled Blender candidate asset without changing handoff or ledger contracts.
 
 ## Local Setup
 
@@ -98,7 +102,7 @@ npm install
 npm run dev
 ```
 
-Dependencies are already defined by the baseline project. This checkpoint does not install, remove, or upgrade packages.
+Dependencies are defined in `package.json`. Hybrid Presence v0.1 adds only `three`, `@types/three`, `@react-three/fiber`, and `@react-three/drei` for the optional GLB technical preview.
 
 ## Build Command
 
@@ -112,7 +116,7 @@ The broader product concept predates Build Week. This repository and this specif
 
 - Baseline commit: `07c97a0 Initialize Protocol continuity showcase`
 - Baseline tag: `buildweek-showcase-baseline-2026-07-19`
-- Branch: `buildweek/showcase-v0.1`
+- Branches: `buildweek/showcase-v0.1`, `buildweek/companion-glb`
 
 This repository does not claim that all of The Protocol was built during the event.
 
@@ -126,7 +130,7 @@ This public showcase excludes proprietary production architecture, private imple
 - Synthetic data only.
 - Application-level ledger semantics only.
 - Deterministic local adapter only.
-- Temporary CSS-only companion representation.
+- Approved 2.5D companion manifestation with optional lazy GLB technical preview.
 - No production privacy, audit, tamper-evidence, model, or security claims.
 
 ## Medical-Advice Statement
