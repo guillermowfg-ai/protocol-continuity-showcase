@@ -100,7 +100,7 @@ export function LaProtocola3DModel({
   })
 
   return (
-    <group ref={modelGroupRef} position={[0, modelBaseY, 0]}>
+    <group dispose={null} ref={modelGroupRef} position={[0, modelBaseY, 0]}>
       <primitive object={scene} />
     </group>
   )

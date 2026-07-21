@@ -233,13 +233,10 @@
   min-height: 0;
   place-items: center;
   overflow: hidden;
-  border: 1px solid rgba(255, 231, 180, 0.12);
-  border-radius: 18px;
-  background: #080709;
-  box-shadow:
-    0 28px 48px rgba(0, 0, 0, 0.32),
-    0 0 42px rgba(226, 185, 116, 0.12),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.035);
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
 }
 
 .companion-source-image {
@@ -255,6 +252,20 @@
   opacity: 0.98;
   transform: scale(var(--companion-art-scale));
   transform-origin: center;
+  -webkit-mask-image: radial-gradient(
+    ellipse at 50% 50%,
+    #000 0 62%,
+    rgba(0, 0, 0, 0.92) 74%,
+    rgba(0, 0, 0, 0.52) 88%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    ellipse at 50% 50%,
+    #000 0 62%,
+    rgba(0, 0, 0, 0.92) 74%,
+    rgba(0, 0, 0, 0.52) 88%,
+    transparent 100%
+  );
   animation: companion-presence-breathe 8s ease-in-out infinite;
 }
 
