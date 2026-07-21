@@ -40,6 +40,8 @@ Each event includes:
 
 Resetting the whole deterministic demo is allowed and is clearly distinct from editing ledger events.
 
+The optional GPT-5.6 live synthesis action does not add, edit, delete, or reinterpret ledger events. It is displayed as a destination-step synthesis result only. The fixed event-type list above remains unchanged.
+
 ## Safety Language
 
 Application-level append-only demonstration. Not a production tamper-evident ledger.

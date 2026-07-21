@@ -46,3 +46,15 @@ No dependency installation, dependency removal, dependency upgrade, remote creat
 - Added reduced-motion handling for the optional real-time model preview.
 - Preserved existing continuity, consent, provenance, recommendation, outcome, and ledger logic.
 - Documented the hybrid 2.5D plus optional GLB boundary in `docs/LA_PROTOCOLA_HYBRID_SHOWCASE.md`.
+
+## GPT-5.6 Structured Context Handoff v0.1
+
+- Added a server-only Responses API boundary for optional GPT-5.6 destination synthesis.
+- Kept deterministic destination output as the default and fallback behavior.
+- Added strict server validation for the completed synthetic handoff request.
+- Added strict JSON Schema output validation with `causalClaim` fixed to `false`.
+- Ensured excluded categories are acknowledged by label only and excluded values do not enter model input.
+- Added a same-origin `/api/handoff` endpoint, `npm run dev:full`, and `npm run verify:handoff`.
+- Added a typed browser adapter and destination-step UI for manual generation, cancellation, status, fallback, and sanitized request preview.
+- Connected live synthesis phase to the La Protocola companion state without adding or changing ledger event types.
+- Added `.env.example` for `OPENAI_API_KEY` and `OPENAI_MODEL`.

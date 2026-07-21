@@ -41,9 +41,27 @@ The completed payload includes:
 - Policy version.
 - Intelligence mode.
 
+## Optional Live Synthesis Boundary
+
+The destination step can request `Generate live continuity synthesis with GPT-5.6`. This action is manual and does not run automatically after handoff approval.
+
+The browser sends the completed synthetic handoff to the same-origin `/api/handoff` endpoint. The server validates the payload and builds a canonical model input containing only:
+
+- Source and destination verticals.
+- Approved signal keys, labels, and values.
+- Excluded category labels.
+- Consent reference.
+- Policy version.
+- Schema version.
+- Synthetic-demo notice.
+
+Excluded values, raw transcripts, private journal content, unrelated history, exclusion reasons, API keys, hidden browser instructions, ledger history, and previous model responses are not included in the model input.
+
 ## Guard
 
 Source-level checks verify that excluded field keys do not appear in completed handoff payloads. A failed invariant throws during development and prevents a misleading completed handoff state.
+
+`npm run verify:handoff` also verifies server-side rejection for unknown approved keys, always-excluded keys, arbitrary extra fields, malformed consent references, oversized requests, and model output that attempts `causalClaim: true`.
 
 ## Limitations
 

@@ -11,6 +11,9 @@ Many digital support experiences reset when a user moves between domains. Useful
 This Foundation v0.1 showcase follows a synthetic user, Maya, age 47. She begins in a Perimenopause Support vertical, records a synthetic check-in, receives a conservative deterministic recommendation, records a later synthetic outcome, and then chooses which contextual signals may continue into Movement & Recovery.
 
 The destination vertical receives only the approved signals. Excluded context remains excluded.
+By default, the experience uses deterministic local synthesis. An optional server-side GPT-5.6
+structured synthesis can be requested from the destination step when a local `OPENAI_API_KEY`
+is configured.
 
 ## Why Cross-Vertical Continuity Matters
 
@@ -51,7 +54,10 @@ Application-level append-only demonstration. Not a production tamper-evident led
 
 Demonstration with synthetic data. Not medical advice.
 
-No real user data is collected. No data is sent to a remote service. The scenario does not include diagnoses, detailed medical history, treatment instructions, or causal medical claims.
+No real user data is collected. No data is sent to a remote service unless the tester explicitly
+chooses the optional live GPT-5.6 destination synthesis. That request is server-side, synthetic,
+bounded to approved handoff context, and uses `store:false`. The scenario does not include
+diagnoses, detailed medical history, treatment instructions, or causal medical claims.
 
 ## Architecture
 
@@ -60,6 +66,7 @@ src/
   data/
     syntheticScenario.ts
     intelligenceAdapter.ts
+    liveIntelligenceAdapter.ts
   components/
     CompanionStage.tsx
     companion/
@@ -79,17 +86,25 @@ src/
   App.tsx
   App.css
   index.css
+server/
+  handoffContract.mjs
+  handoffService.mjs
+api/
+  handoff.mjs
+scripts/
+  dev-with-api.mjs
+  verify-handoff-contract.mjs
 ```
 
-The app uses React, React DOM, TypeScript, Vite, CSS, browser-local state, Three.js, React Three Fiber, and Drei for the optional GLB technical preview. It does not add routing, a backend, authentication, analytics, external fonts, remote assets, or OpenAI SDK calls.
+The app uses React, React DOM, TypeScript, Vite, CSS, browser-local state, Three.js, React Three Fiber, and Drei for the optional GLB technical preview. It now includes a small Node server boundary for the optional GPT-5.6 Responses API synthesis. It does not add routing, authentication, analytics, external fonts, remote assets, OpenAI SDK calls, or new package dependencies for the GPT-5.6 checkpoint.
 
 ## Current Deterministic Mode
 
-Foundation v0.1 uses `deterministic_demo` mode. Recommendations are local, scripted demonstration outputs. GPT-5.6 is not running in this checkpoint.
+Foundation v0.1 uses `deterministic_demo` mode by default. Recommendations are local, scripted demonstration outputs unless the tester explicitly chooses the destination-step GPT-5.6 action.
 
-## Future GPT-5.6 Structured-Output Integration
+## GPT-5.6 Structured Context Handoff
 
-The provider-neutral intelligence contract supports future structured outputs for acknowledgement, approved context used, excluded context, continuity summary, safe next step, explanation, causal claim status, and abstention reason. The next integration step is to connect that contract to a governed model adapter after product, privacy, and safety review.
+The optional live path calls the OpenAI Responses API from Node only, with `model: "gpt-5.6"`, `reasoning.effort: "low"`, `store:false`, and strict JSON Schema output. No tools, web search, file search, streaming, background mode, or conversation persistence are enabled. See `docs/GPT56_STRUCTURED_HANDOFF.md`.
 
 ## La Protocola Hybrid Presence
 
@@ -102,13 +117,28 @@ npm install
 npm run dev
 ```
 
-Dependencies are defined in `package.json`. Hybrid Presence v0.1 adds only `three`, `@types/three`, `@react-three/fiber`, and `@react-three/drei` for the optional GLB technical preview.
+For the optional server-side GPT-5.6 synthesis:
+
+```bash
+cp .env.example .env
+npm run dev:full
+```
+
+Set `OPENAI_API_KEY` in `.env` before using the live synthesis action. Dependencies are defined in `package.json`. Hybrid Presence v0.1 adds only `three`, `@types/three`, `@react-three/fiber`, and `@react-three/drei` for the optional GLB technical preview. The GPT-5.6 checkpoint adds no dependencies.
 
 ## Build Command
 
 ```bash
 npm run build
 ```
+
+## Handoff Verification
+
+```bash
+npm run verify:handoff
+```
+
+The verifier checks server-authoritative allowed context, excluded-context rejection, malformed consent rejection, strict no-causal-claim output validation, and that excluded values do not enter the model request body.
 
 ## Build Week Transparency
 
@@ -129,7 +159,7 @@ This public showcase excludes proprietary production architecture, private imple
 - Browser-local state only.
 - Synthetic data only.
 - Application-level ledger semantics only.
-- Deterministic local adapter only.
+- Deterministic local adapter by default, with optional server-side GPT-5.6 synthesis.
 - Approved 2.5D companion manifestation with optional lazy GLB technical preview.
 - No production privacy, audit, tamper-evidence, model, or security claims.
 

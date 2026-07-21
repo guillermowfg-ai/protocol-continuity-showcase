@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import './App.css'
 import { CheckInStep } from './components/CheckInStep'
 import { getCompanionVisualConfig, type CompanionStepId } from './components/companionVisualState'
@@ -12,6 +12,7 @@ import { LedgerPanel } from './components/LedgerPanel'
 import { OutcomeStep } from './components/OutcomeStep'
 import { ProvenancePanel } from './components/ProvenancePanel'
 import { RecommendationStep } from './components/RecommendationStep'
+import type { LiveSynthesisPhase } from './data/liveIntelligenceAdapter'
 import type { AllowedSignalKey, DemoState, HandoffPayload, LedgerEvent } from './data/syntheticScenario'
 import {
   appendEventIfMissing,
@@ -50,8 +51,32 @@ function appendMilestones(
 
 function App() {
   const [demoState, setDemoState] = useState<DemoState>(() => resetDemoState())
+  const [liveSynthesisPhase, setLiveSynthesisPhase] = useState<LiveSynthesisPhase>('idle')
   const currentStep = steps[demoState.stepIndex]
   const companionVisualConfig = getCompanionVisualConfig(currentStep.id)
+  const activeCompanionVisualConfig =
+    currentStep.id === 'destination' && liveSynthesisPhase === 'loading'
+      ? {
+          visualState: 'expressive' as const,
+          stateLabel: 'Live synthesis state',
+          stateDescription:
+            'Focused and luminous while GPT-5.6 receives only approved handoff context.',
+        }
+      : currentStep.id === 'destination' && liveSynthesisPhase === 'success'
+        ? {
+            visualState: 'expressive' as const,
+            stateLabel: 'Structured synthesis state',
+            stateDescription:
+              'Coherent and responsive after the bounded live synthesis returns.',
+          }
+        : currentStep.id === 'destination' && liveSynthesisPhase === 'failure'
+          ? {
+              visualState: 'resting' as const,
+              stateLabel: 'Deterministic fallback state',
+              stateDescription:
+                'Steady and continuous while the deterministic demonstration remains active.',
+            }
+          : companionVisualConfig
 
   const companionVertical =
     demoState.stepIndex >= 5 ? profile.destinationVertical : profile.startingVertical
@@ -72,6 +97,12 @@ function App() {
     demoState.handoff === null
       ? true
       : destinationProvenanceMatchesHandoff(demoState.handoff, destinationEvent)
+
+  useEffect(() => {
+    if (currentStep.id !== 'destination') {
+      setLiveSynthesisPhase('idle')
+    }
+  }, [currentStep.id])
 
   function goToViewedStep(index: number) {
     if (index <= demoState.stepIndex) {
@@ -141,6 +172,7 @@ function App() {
   }
 
   function handleReset() {
+    setLiveSynthesisPhase('idle')
     setDemoState(resetDemoState())
   }
 
@@ -229,7 +261,12 @@ function App() {
     }
 
     if (demoState.stepIndex === 5 && demoState.handoff) {
-      return <DestinationStep handoff={demoState.handoff} />
+      return (
+        <DestinationStep
+          handoff={demoState.handoff}
+          onLiveSynthesisPhaseChange={setLiveSynthesisPhase}
+        />
+      )
     }
 
     return (
@@ -277,11 +314,11 @@ function App() {
       <main className="workspace" id="main-content">
         <div className="primary-column">
           <CompanionStage
-            stateDescription={companionVisualConfig.stateDescription}
-            stateLabel={companionVisualConfig.stateLabel}
+            stateDescription={activeCompanionVisualConfig.stateDescription}
+            stateLabel={activeCompanionVisualConfig.stateLabel}
             stateText={companionStateText}
             vertical={companionVertical}
-            visualState={companionVisualConfig.visualState}
+            visualState={activeCompanionVisualConfig.visualState}
           />
           <div aria-live="polite">{renderStep()}</div>
           <div className="controls" aria-label="Demo controls">
