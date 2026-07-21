@@ -8,8 +8,9 @@ export function DemoNotice({ compact = false }: DemoNoticeProps) {
       <strong>Demonstration with synthetic data. Not medical advice.</strong>
       {!compact && (
         <span>
-          This checkpoint uses deterministic local logic, no remote services, no real user data,
-          and no GPT-5.6 runtime claim.
+          This core journey runs deterministically with synthetic data and no real user data.
+          Optional bounded GPT-5.6 synthesis is available at Destination when the server-side API
+          is configured.
         </span>
       )}
     </aside>

@@ -115,6 +115,8 @@
 .companion {
   --companion-accent: var(--accent);
   --companion-glow: rgba(226, 185, 116, 0.34);
+  --companion-art-scale: 1.085;
+  --companion-art-breath-scale: 1.095;
   display: grid;
   grid-template-columns: minmax(19rem, 28rem) minmax(0, 1fr);
   gap: 1.35rem;
@@ -144,6 +146,8 @@
 
 .companion-state-expressive {
   --companion-glow: rgba(246, 195, 93, 0.4);
+  --companion-art-scale: 1.095;
+  --companion-art-breath-scale: 1.105;
 }
 
 .companion-stage {
@@ -236,7 +240,6 @@
     0 28px 48px rgba(0, 0, 0, 0.32),
     0 0 42px rgba(226, 185, 116, 0.12),
     inset 0 0 0 1px rgba(255, 255, 255, 0.035);
-  animation: companion-float 8s ease-in-out infinite;
 }
 
 .companion-source-image {
@@ -249,11 +252,10 @@
     saturate(1.03)
     contrast(1.04)
     drop-shadow(0 0 30px var(--companion-glow));
-  transform: scale(1);
-}
-
-.companion-state-expressive .companion-source-image {
-  transform: scale(1.015);
+  opacity: 0.98;
+  transform: scale(var(--companion-art-scale));
+  transform-origin: center;
+  animation: companion-presence-breathe 8s ease-in-out infinite;
 }
 
 .companion-state-copy {
@@ -813,13 +815,25 @@ blockquote {
   margin-inline-end: auto;
 }
 
-@keyframes companion-float {
+@keyframes companion-presence-breathe {
   0%,
   100% {
-    transform: translateY(0) scale(1);
+    filter:
+      saturate(1.03)
+      contrast(1.04)
+      brightness(1)
+      drop-shadow(0 0 28px var(--companion-glow));
+    opacity: 0.97;
+    transform: scale(var(--companion-art-scale));
   }
   50% {
-    transform: translateY(-0.42rem) scale(1.015);
+    filter:
+      saturate(1.08)
+      contrast(1.06)
+      brightness(1.045)
+      drop-shadow(0 0 38px var(--companion-glow));
+    opacity: 1;
+    transform: scale(var(--companion-art-breath-scale));
   }
 }
 
@@ -964,6 +978,7 @@ blockquote {
   }
 
   .companion-image-shell,
+  .companion-source-image,
   .companion-aura,
   .companion-3d-aura {
     animation: none;
