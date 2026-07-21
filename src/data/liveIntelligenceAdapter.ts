@@ -78,7 +78,7 @@ type SanitizedHandoffRequest = {
 }
 
 const fallbackMessage =
-  'Live GPT-5.6 synthesis unavailable - deterministic demonstration remains active.'
+  'GPT-5.6 live synthesis is optional and requires API configuration. This demo currently shows the deterministic fallback.'
 
 export function createSanitizedHandoffRequestPreview(
   handoff: HandoffPayload,
@@ -141,7 +141,7 @@ export async function requestLiveContinuitySynthesis(
       if (payload.error.type === 'missing_api_key') {
         return {
           status: 'unavailable',
-          message: payload.error.message || fallbackMessage,
+          message: fallbackMessage,
           errorType: payload.error.type,
         }
       }
@@ -156,7 +156,7 @@ export async function requestLiveContinuitySynthesis(
 
       return {
         status: 'failure',
-        message: payload.error.message || fallbackMessage,
+        message: fallbackMessage,
         errorType: payload.error.type,
       }
     }

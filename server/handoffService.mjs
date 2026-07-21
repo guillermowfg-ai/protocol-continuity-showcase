@@ -64,7 +64,7 @@ export async function createLiveHandoffSynthesis({
   if (typeof apiKey !== 'string' || apiKey.trim() === '') {
     throw createSafeError(
       'missing_api_key',
-      'Live GPT-5.6 synthesis unavailable. Deterministic demonstration remains active.',
+      'GPT-5.6 live synthesis is optional and requires API configuration. This demo currently shows the deterministic fallback.',
     )
   }
 
@@ -86,7 +86,7 @@ export async function createLiveHandoffSynthesis({
     if (!response.ok) {
       throw createSafeError(
         'upstream_error',
-        'Live GPT-5.6 synthesis unavailable. Deterministic demonstration remains active.',
+        'GPT-5.6 live synthesis did not complete in this demo session. This demo currently shows the deterministic fallback.',
       )
     }
 
@@ -112,7 +112,7 @@ export async function createLiveHandoffSynthesis({
     if (error instanceof DOMException && error.name === 'AbortError') {
       throw createSafeError(
         'timeout',
-        'Live GPT-5.6 synthesis timed out. Deterministic demonstration remains active.',
+        'GPT-5.6 live synthesis did not complete in this demo session. This demo currently shows the deterministic fallback.',
       )
     }
 
@@ -150,7 +150,7 @@ function extractOutputText(apiResponse) {
       if (contentItem.type === 'refusal') {
         throw createSafeError(
           'refusal',
-          'Live GPT-5.6 synthesis was refused. Deterministic demonstration remains active.',
+          'GPT-5.6 live synthesis did not complete in this demo session. This demo currently shows the deterministic fallback.',
         )
       }
 

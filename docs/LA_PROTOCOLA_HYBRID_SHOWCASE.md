@@ -22,7 +22,7 @@ The optional preview loads:
 - `public/companion/models/la-protocola-v0.2.glb`
 - `public/companion/models/la-protocola-v0.2-stats.json`
 
-The runtime path uses React Three Fiber `Canvas` and Drei `useGLTF`. The Canvas is lazy-loaded only after the user opens the 3D runtime disclosure. Closing the disclosure unmounts the preview. If the lazy preview or GLB render path fails, the showcase falls back to a visible unavailable state while the default 2.5D companion remains active.
+The runtime path uses React Three Fiber `Canvas` and Drei `useGLTF`. The Canvas is lazy-loaded only after the user opens the 3D runtime disclosure. Closing the disclosure unmounts the preview. If the lazy preview or GLB render path fails, the showcase keeps the default dark-source companion visible while showing a small fallback notice.
 
 ## Runtime Boundaries
 

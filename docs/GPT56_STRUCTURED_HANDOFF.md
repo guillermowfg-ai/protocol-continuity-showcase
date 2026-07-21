@@ -51,7 +51,7 @@ The server validates the returned object after parsing. Responses that include a
 
 ## Fallbacks
 
-If `OPENAI_API_KEY` is missing, the UI shows a safe unavailable state and keeps the deterministic destination recommendation active. Timeouts, upstream errors, invalid responses, and user cancellation also leave the ledger and deterministic flow unchanged.
+If `OPENAI_API_KEY` is missing, the UI explains that GPT-5.6 live synthesis is optional and requires API configuration, then keeps the deterministic destination recommendation active. Timeouts, upstream errors, invalid responses, and user cancellation also leave the ledger and deterministic flow unchanged.
 
 ## Local Setup
 

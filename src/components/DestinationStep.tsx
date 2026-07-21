@@ -187,7 +187,7 @@ export function DestinationStep({
           </div>
         ) : null}
         {liveResult !== null && liveResult.status !== 'success' && liveResult.status !== 'cancelled' ? (
-          <p className="status-risk" role="status">
+          <p className="live-status" role="status">
             {liveResult.message}
           </p>
         ) : null}

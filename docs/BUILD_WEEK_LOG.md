@@ -65,3 +65,10 @@ No dependency installation, dependency removal, dependency upgrade, remote creat
 - Preserved the existing resting and expressive state mapping across intro, check-in, recommendation, outcome, consent, destination, and ledger review.
 - Refined the companion stage framing, circular mask, glow, and mobile sizing for a more premium dark atmospheric presentation.
 - Kept scenario logic, consent, provenance, ledger, handoff contracts, GPT-5.6 server contracts, dependencies, GLB assets, tags, remotes, and demo flow unchanged.
+
+## Final Reviewer Usability Polish
+
+- Made all top progress steps directly clickable with deterministic synthetic state hydration for later screens.
+- Kept the dark-source companion as the default visible manifestation and the GLB runtime preview behind the closed disclosure.
+- Reframed GPT-5.6 fallback copy as optional API configuration rather than an error condition.
+- Reduced right-column ledger density by showing recent checkpoints first with a complete-ledger disclosure.

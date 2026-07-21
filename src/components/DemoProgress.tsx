@@ -31,15 +31,13 @@ export function DemoProgress({ steps, currentIndex, onSelectStep }: DemoProgress
         onKeyDown={handleKeyDown}
       >
         {steps.map((step, index) => {
-          const status =
-            index === currentIndex ? 'Current' : index < currentIndex ? 'Viewed' : 'Upcoming'
+          const status = index === currentIndex ? 'Current' : 'Go to'
 
           return (
             <button
               aria-current={index === currentIndex ? 'step' : undefined}
               aria-label={`${status}: ${step.label}`}
               className="progress-step"
-              disabled={index > currentIndex}
               key={step.id}
               onClick={() => onSelectStep(index)}
               type="button"

@@ -49,6 +49,60 @@ function appendMilestones(
   )
 }
 
+function createDemoStateForStep(stepIndex: number): DemoState {
+  const baseState = resetDemoState()
+  let ledger = baseState.ledger
+  let handoff: HandoffPayload | null = null
+
+  if (stepIndex >= 2) {
+    ledger = appendMilestones(
+      ledger,
+      ['check_in_recorded', 'recommendation_issued'],
+      handoff,
+    )
+  }
+
+  if (stepIndex >= 3) {
+    ledger = appendMilestones(
+      ledger,
+      ['recommendation_response_recorded'],
+      handoff,
+    )
+  }
+
+  if (stepIndex >= 4) {
+    ledger = appendMilestones(
+      ledger,
+      [
+        'outcome_reported',
+        'outcome_interpretation_recorded',
+        'context_handoff_proposed',
+      ],
+      handoff,
+    )
+  }
+
+  if (stepIndex >= 5) {
+    handoff = createApprovedHandoff(baseState.selectedSignals)
+    ledger = appendMilestones(
+      ledger,
+      [
+        'context_handoff_approved',
+        'context_handoff_completed',
+        'destination_recommendation_issued',
+      ],
+      handoff,
+    )
+  }
+
+  return {
+    ...baseState,
+    handoff,
+    ledger,
+    stepIndex,
+  }
+}
+
 function App() {
   const [demoState, setDemoState] = useState<DemoState>(() => resetDemoState())
   const [liveSynthesisPhase, setLiveSynthesisPhase] = useState<LiveSynthesisPhase>('idle')
@@ -104,10 +158,9 @@ function App() {
     }
   }, [currentStep.id])
 
-  function goToViewedStep(index: number) {
-    if (index <= demoState.stepIndex) {
-      setDemoState((state) => ({ ...state, stepIndex: index }))
-    }
+  function goToStep(index: number) {
+    setLiveSynthesisPhase('idle')
+    setDemoState(createDemoStateForStep(index))
   }
 
   function handleBack() {
@@ -307,7 +360,7 @@ function App() {
 
       <DemoProgress
         currentIndex={demoState.stepIndex}
-        onSelectStep={goToViewedStep}
+        onSelectStep={goToStep}
         steps={steps}
       />
 

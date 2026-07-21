@@ -14,7 +14,7 @@ type CompanionModeDisclosureProps = {
 function PreviewUnavailable() {
   return (
     <div className="companion-3d-fallback" role="status">
-      <strong>The real-time 3D preview is unavailable.</strong>
+      <strong>The real-time 3D preview did not load.</strong>
       <span>The approved premium manifestation remains active.</span>
     </div>
   )
