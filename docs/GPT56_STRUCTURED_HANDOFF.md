@@ -77,3 +77,10 @@ npm run verify:handoff
 ## Non-Goals
 
 This checkpoint does not add production authentication, storage, audit infrastructure, medical advice, clinical workflow, analytics, remote asset loading, OpenAI SDK usage, or dependency changes.
+
+## Official OpenAI References Used
+
+- Responses API reference: `https://developers.openai.com/api/reference/resources/responses/methods/create`
+- GPT-5.6 model guidance: `https://developers.openai.com/api/docs/guides/latest-model`
+- GPT-5.6 Sol model reference: `https://developers.openai.com/api/docs/models/gpt-5.6-sol`
+- Structured Outputs guide: `https://developers.openai.com/api/docs/guides/structured-outputs`

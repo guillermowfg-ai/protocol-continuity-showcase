@@ -1,65 +1,82 @@
-# The Protocol - Continuity Layer
+# The Protocol — Governed Continuity for Specialized AI Companions
 
-One living companion can support multiple specialized verticals when context transfer is explicit, selective, and user-governed.
+One persistent companion. Multiple specialized intelligences. User-governed continuity.
 
-## Problem
+The Protocol Continuity Showcase demonstrates how a persistent companion, La Protocola, can carry only user-approved context between specialized AI verticals. The demo uses synthetic data to show a Perimenopause Support source vertical handing governed context to a Movement & Recovery destination vertical. It explains what traveled, what stayed excluded, why the destination knows it, and how recommendations connect to user-reported outcomes without claiming causality.
 
-Many digital support experiences reset when a user moves between domains. Useful context is either lost entirely or carried forward without enough explanation and control. The Protocol - Continuity Layer demonstrates a middle path: continuity without uncontrolled context sharing.
+## What Is Implemented
 
-## Demonstration
+- Seven-step deterministic showcase with clickable reviewer navigation.
+- Synthetic user and synthetic data only.
+- User-selected approved context and hard excluded-data categories.
+- Governed cross-vertical handoff from Perimenopause Support to Movement & Recovery.
+- Provenance, explainability, and a nine-event application-level Outcome Ledger.
+- Bounded server-side GPT-5.6 structured synthesis with strict allowlist/schema validation.
+- Safe no-key GPT-5.6 fallback that keeps deterministic output active.
+- Final dark-source La Protocola 2.5D manifestation with resting and expressive states.
+- Optional lazy-loaded Blender GLB runtime preview, closed by default.
+- Responsive desktop/mobile presentation, reduced-motion support, and accessibility-minded labels.
 
-This Foundation v0.1 showcase follows a synthetic user, Maya, age 47. She begins in a Perimenopause Support vertical, records a synthetic check-in, receives a conservative deterministic recommendation, records a later synthetic outcome, and then chooses which contextual signals may continue into Movement & Recovery.
+## 60-Second Reviewer Path
 
-The destination vertical receives only the approved signals. Excluded context remains excluded.
-By default, the experience uses deterministic local synthesis. An optional server-side GPT-5.6
-structured synthesis can be requested from the destination step when a local `OPENAI_API_KEY`
-is configured.
+1. Start at Introduction.
+2. Jump directly to Recommendation.
+3. Open Destination to inspect the governed handoff.
+4. Inspect the bounded AI request preview.
+5. Review the deterministic fallback when no API key is configured.
+6. Open Ledger and expand the complete timeline.
+7. Optionally open the real-time 3D runtime preview.
 
-## Why Cross-Vertical Continuity Matters
+The top navigation is intentionally clickable so reviewers can inspect any stage without replaying the complete deterministic journey. Later-step jumps hydrate a coherent synthetic state for that screen.
 
-Continuity lets specialized experiences adapt without forcing the user to restate every preference and recent signal. In this checkpoint, continuity is demonstrated through a companion identity, approved handoff payload, provenance panel, and chronological ledger.
+## Quick Start
 
-## Why User-Governed Context Matters
+```bash
+npm install
+npm run dev
+```
 
-The handoff consent step makes each candidate signal individually selectable:
+Open the local Vite URL printed by the command.
 
-- Movement goal.
-- Recent energy pattern.
-- Relevant sleep trend.
-- Guidance preference.
+## GPT-5.6 Optional Setup
 
-The demo also shows fields that are always excluded:
+The app works without an API key. To test the optional live synthesis path:
 
-- Private journal.
-- Raw conversation transcript.
-- Unrelated profile history.
+```bash
+cp .env.example .env
+npm run dev:full
+```
 
-## Outcome Ledger
-
-The Continuity & Outcome Ledger shows a deterministic chronological chain:
-
-- Check-in recorded.
-- Recommendation issued.
-- Recommendation completed.
-- Outcome reported.
-- Conservative interpretation recorded.
-- Handoff proposed.
-- Handoff approved.
-- Handoff completed.
-- Destination recommendation issued.
-
-Application-level append-only demonstration. Not a production tamper-evident ledger.
-
-## Synthetic-Data Notice
-
-Demonstration with synthetic data. Not medical advice.
-
-No real user data is collected. No data is sent to a remote service unless the tester explicitly
-chooses the optional live GPT-5.6 destination synthesis. That request is server-side, synthetic,
-bounded to approved handoff context, and uses `store:false`. The scenario does not include
-diagnoses, detailed medical history, treatment instructions, or causal medical claims.
+Set `OPENAI_API_KEY` in `.env` before using `Generate live continuity synthesis with GPT-5.6`. The browser never reads the key; the same-origin Node boundary owns the OpenAI request. The request uses `store:false`, strict structured output, and approved handoff context only.
 
 ## Architecture
+
+The showcase uses React, React DOM, TypeScript, Vite, CSS, browser-local state, Node built-ins, Three.js, React Three Fiber, and Drei. It does not use a backend database, authentication, payment processing, production clinical integration, real user data, remote assets, analytics, or the OpenAI SDK.
+
+The runtime boundary is intentionally small:
+
+- `src/data/syntheticScenario.ts` owns synthetic data, allowed/excluded signals, handoff creation, and ledger factories.
+- `src/data/intelligenceAdapter.ts` owns deterministic recommendation output.
+- `src/data/liveIntelligenceAdapter.ts` owns the typed browser adapter for optional live synthesis.
+- `server/handoffContract.mjs` owns server-authoritative validation and canonical model input.
+- `server/handoffService.mjs` owns the server-side Responses API request.
+- `api/handoff.mjs` exposes the POST-only same-origin endpoint.
+
+## AI-Native Workflow Summary
+
+Built by one non-programmer founder using ChatGPT and Codex as an AI-native product and engineering workflow, with human judgment governing product decisions, safety boundaries and every repository checkpoint.
+
+The project was not built by asking one tool to do everything. ChatGPT/GPT-5.6 supported product reasoning, architecture, specifications, risk analysis, reviewer critique and bounded structured synthesis. Codex handled repository inspection, scoped implementation, documentation, verification and Git-aware checkpoints. Specialized tools such as Blender, Three.js, React Three Fiber, Drei, Git, Node, Vite, PowerShell and Python were used according to their strengths.
+
+See [docs/AI_NATIVE_BUILD_WORKFLOW.md](docs/AI_NATIVE_BUILD_WORKFLOW.md).
+
+## Product Vision Summary
+
+The broader Protocol vision is one persistent, non-human companion identity across multiple specialized intelligences, governed longitudinal memory, voice and personality, optional wearables, premium adaptive 3D, and optional immersive relief experiences. Those roadmap items are documented as roadmap unless they are actually implemented in this sanitized showcase.
+
+See [docs/PRODUCT_VISION_ROADMAP.md](docs/PRODUCT_VISION_ROADMAP.md).
+
+## Repository Map
 
 ```text
 src/
@@ -83,9 +100,6 @@ src/
     LedgerPanel.tsx
     ProvenancePanel.tsx
     DemoNotice.tsx
-  App.tsx
-  App.css
-  index.css
 server/
   handoffContract.mjs
   handoffService.mjs
@@ -94,75 +108,37 @@ api/
 scripts/
   dev-with-api.mjs
   verify-handoff-contract.mjs
+docs/
+  *.md
 ```
 
-The app uses React, React DOM, TypeScript, Vite, CSS, browser-local state, Three.js, React Three Fiber, and Drei for the optional GLB technical preview. It now includes a small Node server boundary for the optional GPT-5.6 Responses API synthesis. It does not add routing, authentication, analytics, external fonts, remote assets, OpenAI SDK calls, or new package dependencies for the GPT-5.6 checkpoint.
+## Safety And Transparency
 
-## Current Deterministic Mode
+Demonstration with synthetic data. Not medical advice.
 
-Foundation v0.1 uses `deterministic_demo` mode by default. Recommendations are local, scripted demonstration outputs unless the tester explicitly chooses the destination-step GPT-5.6 action.
+No real user data is collected. No data is sent to a remote service unless the tester explicitly chooses optional live GPT-5.6 destination synthesis and configures an API key. The scenario does not include diagnoses, detailed medical history, treatment instructions, hidden sensor ingestion, or causal medical claims.
 
-## GPT-5.6 Structured Context Handoff
-
-The optional live path calls the OpenAI Responses API from Node only, with `model: "gpt-5.6"`, `reasoning.effort: "low"`, `store:false`, and strict JSON Schema output. No tools, web search, file search, streaming, background mode, or conversation persistence are enabled. See `docs/GPT56_STRUCTURED_HANDOFF.md`.
-
-## La Protocola Hybrid Presence
-
-The current companion uses the final dark-source La Protocola resting and expressive image states as the default premium manifestation. An optional disclosure opens a lazy real-time GLB runtime preview for the bundled Blender candidate asset without changing handoff or ledger contracts.
-
-## Local Setup
-
-```bash
-npm install
-npm run dev
-```
-
-For the optional server-side GPT-5.6 synthesis:
-
-```bash
-cp .env.example .env
-npm run dev:full
-```
-
-Set `OPENAI_API_KEY` in `.env` before using the live synthesis action. Dependencies are defined in `package.json`. Hybrid Presence v0.1 adds only `three`, `@types/three`, `@react-three/fiber`, and `@react-three/drei` for the optional GLB technical preview. The GPT-5.6 checkpoint adds no dependencies.
-
-## Build Command
-
-```bash
-npm run build
-```
-
-## Handoff Verification
-
-```bash
-npm run verify:handoff
-```
-
-The verifier checks server-authoritative allowed context, excluded-context rejection, malformed consent rejection, strict no-causal-claim output validation, and that excluded values do not enter the model request body.
-
-## Build Week Transparency
-
-The broader product concept predates Build Week. This repository and this specific sanitized implementation were created during Build Week from the protected baseline:
-
-- Baseline commit: `07c97a0 Initialize Protocol continuity showcase`
-- Baseline tag: `buildweek-showcase-baseline-2026-07-19`
-- Branches: `buildweek/showcase-v0.1`, `buildweek/companion-glb`
-
-This repository does not claim that all of The Protocol was built during the event.
-
-## Scope Intentionally Kept Private
-
-This public showcase excludes proprietary production architecture, private implementation details, production user data, clinical workflows, security infrastructure, authentication, analytics, backend services, and private companion asset work.
+The broader product concept predates Build Week. This repository and this sanitized implementation were built during Build Week from the protected baseline. This repository does not claim that all of The Protocol was built during the event.
 
 ## Limitations
 
 - Browser-local state only.
 - Synthetic data only.
-- Application-level ledger semantics only.
+- Application-level ledger semantics only; not a production tamper-evident ledger.
 - Deterministic local adapter by default, with optional server-side GPT-5.6 synthesis.
-- Final dark-source companion manifestation with optional lazy GLB technical preview.
-- No production privacy, audit, tamper-evidence, model, or security claims.
+- Final dark-source 2.5D companion manifestation with optional lazy GLB technical preview.
+- Current GLB proves the Blender-to-browser technical pipeline; it is not final production 3D art.
+- No production privacy, audit, model, clinical, payments, authentication, database, or deployment claims.
 
-## Medical-Advice Statement
+## Documentation Links
 
-This showcase is not medical advice. It does not diagnose, prescribe treatment, or claim that any recommendation caused a reported outcome.
+- [Build Week Submission Narrative](docs/BUILD_WEEK_SUBMISSION_NARRATIVE.md)
+- [AI-Native Build Workflow](docs/AI_NATIVE_BUILD_WORKFLOW.md)
+- [Product Vision Roadmap](docs/PRODUCT_VISION_ROADMAP.md)
+- [Submission Asset Manifest](docs/SUBMISSION_ASSET_MANIFEST.md)
+- [Demo Video Script](docs/DEMO_VIDEO_SCRIPT.md)
+- [Final Submission Checklist](docs/FINAL_SUBMISSION_CHECKLIST.md)
+- [GPT-5.6 Structured Handoff](docs/GPT56_STRUCTURED_HANDOFF.md)
+- [Cross-Vertical Handoff Contract](docs/CROSS_VERTICAL_HANDOFF_CONTRACT.md)
+- [Outcome Ledger Contract](docs/OUTCOME_LEDGER_CONTRACT.md)
+- [La Protocola Hybrid Showcase](docs/LA_PROTOCOLA_HYBRID_SHOWCASE.md)

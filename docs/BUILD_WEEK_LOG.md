@@ -72,3 +72,12 @@ No dependency installation, dependency removal, dependency upgrade, remote creat
 - Kept the dark-source companion as the default visible manifestation and the GLB runtime preview behind the closed disclosure.
 - Reframed GPT-5.6 fallback copy as optional API configuration rather than an error condition.
 - Reduced right-column ledger density by showing recent checkpoints first with a complete-ledger disclosure.
+
+## Final Submission Package
+
+- Restructured `README.md` into a reviewer start-here guide.
+- Added final submission narrative, asset manifest, demo video script and submission checklist.
+- Added AI-native build workflow documentation that separates human product authority, ChatGPT/GPT-5.6, Codex and specialized execution tools.
+- Added product vision roadmap with explicit implemented, broader-product, near-term and long-term optional status.
+- Recorded official OpenAI references for Codex, Responses API, GPT-5.6, Structured Outputs, speech generation, Realtime and Build Week claims.
+- Kept runtime behavior, package dependencies, asset files, remotes, tags and product logic unchanged.
