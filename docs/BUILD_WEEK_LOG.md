@@ -58,3 +58,10 @@ No dependency installation, dependency removal, dependency upgrade, remote creat
 - Added a typed browser adapter and destination-step UI for manual generation, cancellation, status, fallback, and sanitized request preview.
 - Connected live synthesis phase to the La Protocola companion state without adding or changing ledger event types.
 - Added `.env.example` for `OPENAI_API_KEY` and `OPENAI_MODEL`.
+
+## Submission Visual Polish
+
+- Swapped the default La Protocola companion presentation to the final dark-source resting and expressive visuals.
+- Preserved the existing resting and expressive state mapping across intro, check-in, recommendation, outcome, consent, destination, and ledger review.
+- Refined the companion stage framing, circular mask, glow, and mobile sizing for a more premium dark atmospheric presentation.
+- Kept scenario logic, consent, provenance, ledger, handoff contracts, GPT-5.6 server contracts, dependencies, GLB assets, tags, remotes, and demo flow unchanged.

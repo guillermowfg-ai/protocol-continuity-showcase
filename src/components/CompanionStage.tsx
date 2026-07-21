@@ -11,8 +11,8 @@ type CompanionStageProps = {
 }
 
 const companionSources: Record<CompanionVisualState, string> = {
-  resting: '/companion/la-protocola-resting-2p5d.png',
-  expressive: '/companion/la-protocola-expressive-2p5d.png',
+  resting: '/companion/la-protocola-resting-dark-source.png',
+  expressive: '/companion/la-protocola-expressive-dark-source.png',
 }
 
 export function CompanionStage({
@@ -42,10 +42,12 @@ export function CompanionStage({
         <div className="companion-ring companion-ring-two" aria-hidden="true" />
         <div className="companion-image-shell">
           <img
-            alt={`La Protocola in ${visualState} 2.5D source-image state`}
+            alt={`La Protocola in ${visualState} dark-source visual state`}
             className="companion-source-image"
             decoding="async"
-            data-source-reference={`/companion/la-protocola-${visualState}-source.png`}
+            fetchPriority="high"
+            loading="eager"
+            data-source-reference={`/companion/la-protocola-${visualState}-dark-source.png`}
             src={companionSources[visualState]}
           />
         </div>
@@ -66,7 +68,7 @@ export function CompanionStage({
           </div>
           <div>
             <dt>Implementation</dt>
-            <dd>Approved 2.5D manifestation remains default. Optional GLB runtime preview is available below.</dd>
+            <dd>Final dark-source manifestation is the default. Optional GLB runtime preview is available below.</dd>
           </div>
         </dl>
       </div>

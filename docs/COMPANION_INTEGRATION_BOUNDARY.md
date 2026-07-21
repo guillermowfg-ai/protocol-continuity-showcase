@@ -2,19 +2,21 @@
 
 ## Current Checkpoint
 
-Foundation v0.1 now uses the approved La Protocola 2.5D source-state images as the primary companion visual layer:
+Foundation v0.1 now uses the final dark-source La Protocola visuals as the primary companion visual layer:
+
+- `public/companion/la-protocola-resting-dark-source.png`
+- `public/companion/la-protocola-expressive-dark-source.png`
+
+The earlier source and alpha-cleaned 2.5D presentation files remain in the repository as prior checkpoint artifacts:
 
 - `public/companion/la-protocola-resting-source.png`
 - `public/companion/la-protocola-expressive-source.png`
-
-The rendered presentation files are alpha-cleaned derivatives generated from those approved source assets:
-
 - `public/companion/la-protocola-resting-2p5d.png`
 - `public/companion/la-protocola-expressive-2p5d.png`
 
-The original approved source assets remain unchanged.
+The dark-source images are now the default rendered assets because they better match the final art direction: premium, luminous, celestial, and grounded in a dark atmospheric stage.
 
-The implementation remains browser-local React. The approved 2.5D layer is the default manifestation. Hybrid Presence v0.1 adds an optional lazy GLB runtime preview that mounts only after user activation.
+The implementation remains browser-local React. The final dark-source image layer is the default manifestation. Hybrid Presence v0.1 adds an optional lazy GLB runtime preview that mounts only after user activation.
 
 ## State Mapping
 

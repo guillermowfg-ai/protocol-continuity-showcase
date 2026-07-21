@@ -108,7 +108,7 @@ The optional live path calls the OpenAI Responses API from Node only, with `mode
 
 ## La Protocola Hybrid Presence
 
-The current companion uses approved La Protocola 2.5D source-image states as the default premium manifestation. An optional disclosure opens a lazy real-time GLB runtime preview for the bundled Blender candidate asset without changing handoff or ledger contracts.
+The current companion uses the final dark-source La Protocola resting and expressive image states as the default premium manifestation. An optional disclosure opens a lazy real-time GLB runtime preview for the bundled Blender candidate asset without changing handoff or ledger contracts.
 
 ## Local Setup
 
@@ -160,7 +160,7 @@ This public showcase excludes proprietary production architecture, private imple
 - Synthetic data only.
 - Application-level ledger semantics only.
 - Deterministic local adapter by default, with optional server-side GPT-5.6 synthesis.
-- Approved 2.5D companion manifestation with optional lazy GLB technical preview.
+- Final dark-source companion manifestation with optional lazy GLB technical preview.
 - No production privacy, audit, tamper-evidence, model, or security claims.
 
 ## Medical-Advice Statement

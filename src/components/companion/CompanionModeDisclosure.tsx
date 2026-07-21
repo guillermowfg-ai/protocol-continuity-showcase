@@ -34,7 +34,7 @@ export function CompanionModeDisclosure({
           <p className="eyebrow">Premium manifestation</p>
           <h3 id="companion-mode-title">Approved visual direction</h3>
           <p>
-            The 2.5D state remains the default public-facing companion. The GLB
+            The dark-source state remains the default public-facing companion. The GLB
             preview is optional and technical.
           </p>
         </div>
@@ -65,7 +65,7 @@ export function CompanionModeDisclosure({
               fallback={
                 <div className="companion-3d-fallback" role="status">
                   <strong>Loading real-time 3D runtime...</strong>
-                  <span>The approved premium manifestation remains active.</span>
+                  <span>The dark-source premium manifestation remains active.</span>
                 </div>
               }
             >
